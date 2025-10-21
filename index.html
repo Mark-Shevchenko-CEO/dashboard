@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Інформаційна панель активностей</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">👤</div>
+      <div>
+        <p class="muted">Звіт для користувача</p>
+        <h1 class="username">Марк</h1>
+      </div>
+    </div>
+
+    <fieldset class="toggle" role="radiogroup" aria-label="Період">
+      <label class="toggle-item">
+        <input type="radio" name="range" value="daily" checked />
+        <span>Щоденно</span>
+      </label>
+      <label class="toggle-item">
+        <input type="radio" name="range" value="weekly" />
+        <span>Тижнево</span>
+      </label>
+    </fieldset>
+  </header>
+
+  <main class="grid" id="cards" aria-live="polite"></main>
+
+  <section class="panel">
+    <h2>Додати активність</h2>
+    <form id="addForm" class="add-form" autocomplete="off">
+      <input id="taskTitle" type="text" placeholder="Назва (напр. Reading)" required />
+      <input id="taskHours" type="number" min="0" step="0.5" placeholder="Години за період" required />
+      <button type="submit">Додати</button>
+    </form>
+    <p class="hint">Нові активності зберігаються у пам’яті сторінки до перезавантаження.</p>
+  </section>
+
+  <template id="card-tpl">
+    <article class="card" tabindex="0">
+      <header class="card-head">
+        <h3 class="card-title"></h3>
+        <button class="more" aria-label="Деталі">•••</button>
+      </header>
+      <div class="card-body">
+        <div class="current"></div>
+        <div class="previous muted"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
